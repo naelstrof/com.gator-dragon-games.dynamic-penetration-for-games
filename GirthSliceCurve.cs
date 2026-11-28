@@ -66,6 +66,13 @@ public struct GirthSlice {
         };
         return result;
     }
+
+    public void OnValidate(int maxBoneIndex) {
+        if (boneIndex0 > maxBoneIndex) boneIndex0 = (short)maxBoneIndex;
+        if (boneIndex1 > maxBoneIndex) boneIndex1 = (short)maxBoneIndex;
+        if (boneIndex2 > maxBoneIndex) boneIndex2 = (short)maxBoneIndex;
+        if (boneIndex3 > maxBoneIndex) boneIndex3 = (short)maxBoneIndex;
+    }
 }
 
 [Serializable]
@@ -240,6 +247,12 @@ public struct GirthSliceCurve {
         GirthSlice a = Sample(time - epsilon);
         GirthSlice b = Sample(time + epsilon);
         return (b - a) * (1f/(epsilon * 2f));
+    }
+    
+    public void OnValidate(int maxBoneIndex) {
+        for (int i = 0; i < sampleCount; i++) {
+            GetSample(i).OnValidate(maxBoneIndex);
+        }
     }
 }
 

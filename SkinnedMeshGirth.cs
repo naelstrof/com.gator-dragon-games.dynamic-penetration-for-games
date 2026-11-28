@@ -254,5 +254,20 @@ public struct SkinnedMeshGirth {
             skinnedMeshRendererMask = skinnedMeshRendererWithMask
         };
     }
+
+    public void OnValidate() {
+        if (skinnedMeshRendererMask.renderer == null) {
+            for(int i=0;i<girthDeltas.Length;i++) {
+                girthDeltas[i].OnValidate(0);
+            }
+            baseGirth.OnValidate(0);
+        } else {
+            var maxBoneIndex = skinnedMeshRendererMask.renderer.bones.Length - 1;
+            for(int i=0;i<girthDeltas.Length;i++) {
+                girthDeltas[i].OnValidate(maxBoneIndex);
+            }
+            baseGirth.OnValidate(maxBoneIndex);
+        }
+    }
 }
 }

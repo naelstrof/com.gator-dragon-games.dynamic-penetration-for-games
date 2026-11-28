@@ -573,6 +573,12 @@ public struct GirthFrame {
         return x >= 1f ? 1f : 1f - Mathf.Pow(2, -10f * x);
     }
 
+    public void OnValidate(int maxBoneIndex) {
+        if (maxGirthRadius < 0f) maxGirthRadius = 0f;
+        if (maxLocalLength < 0f) maxLocalLength = 0f;
+        girthCurve.OnValidate(maxBoneIndex);
+    }
+
 }
 
 }
